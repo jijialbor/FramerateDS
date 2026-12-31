@@ -11,7 +11,7 @@ const pieces = [
   ['paper-pastry', .72, .52, .6, .68, 1.45, .29], ['wise-canada', -.3, -.86, .02, -.93, 2.6, .30], ['pressure-pouch', .36, .9, .02, .93, 2.5, .30],
   ['four-patrick', .4, -.86, .8, -.45, 2.9, .28], ['por-nimo', -.36, .9, -.86, .4, 2.8, .28],
   ['kano-samurai', -.5, .1, -.5, -.6, 4.4, .34], ['aqp-cup', .5, -.12, .5, .6, 4.8, .34], ['mitsu-xpander', .2, .55, .5, -.6, 5.4, .32], ['wise-branches', -.24, -.56, -.5, .62, 5.7, .3],
-  ['dip-tumbler', .56, .3, .55, .5, 6.3, .3], ['por-sync', -.56, .34, -.55, -.5, 6.6, .3], ['four-cny', .3, -.55, .4, -.7, 7.1, .3], ['paper-kraft', -.3, .56, -.4, .7, 7.4, .32]
+  ['wise-study', .56, .3, .55, .5, 6.3, .3], ['por-sync', -.56, .34, -.55, -.5, 6.6, .3], ['four-cny', .3, -.55, .4, -.7, 7.1, .3], ['paper-kraft', -.3, .56, -.4, .7, 7.4, .32]
 ];
 const END = 7.2, air = $('#air'), room = $('#room'), fly = $('#fly'), first = $('#first'), second = $('#second');
 const imgs = pieces.map(([p]) => { const m = new Image(); m.alt = ''; m.src = src(p); air.append(m); m.onload = () => wake(); return m; });
