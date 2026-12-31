@@ -122,4 +122,61 @@ const write = () => {
   mail.href = 'mailto:jephonealbor19@gmail.com?subject=' + encodeURIComponent('New project') + (t ? '&body=' + encodeURIComponent(`Hi Framerate,\n\nI need ${t}.\n\nHere is a little more about my business:\n`) : '');
 };
 needs.onchange = write; write();
+
+/* 7. The cursor: brackets from the logo snap around links and pictures */
+if (matchMedia('(any-hover:hover)').matches) {
+  const hold = document.createElement('div'); hold.id = 'hold'; hold.setAttribute('aria-hidden', 'true'); document.body.append(hold);
+  /* The exact bracket from the logo, used twice */
+  const arm = '<svg viewBox="10 8 102 104"><path d="M20 8H102A10 10 0 0 1 112 18V26A10 10 0 0 1 102 36H38V102A10 10 0 0 1 28 112H20A10 10 0 0 1 10 102V18A10 10 0 0 1 20 8Z"/></svg>';
+  hold.innerHTML = arm + arm;
+  /* What gets the corners: menu words, text links, pictures, videos and the two Visit buttons. Other buttons have their own hover color. */
+  const FRAMED = '#bar a:not(.home,.cta), .links a, .base a, .small a, .side img, .films button, .slab .btn';
+  let x = -99, y = -99, inside = false, down = false, target = null, words = null, box = null, loop = 0;
+  const aimAt = pad => {
+    const r = (words || target).getBoundingClientRect(), m = 6;
+    return [Math.max(m, r.left - pad), Math.max(m, r.top - pad), Math.min(document.documentElement.clientWidth - m, r.right + pad), Math.min(innerHeight - m, r.bottom + pad)];
+  };
+  const frame = () => {
+    loop = 0; if (!target) return;
+    const long = clamp((words || target).getBoundingClientRect().height * .34, 14, 28), want = aimAt((words ? 7 : long * .275 + 1) - (down ? 3 : 0)); box = box ? box.map((v, k) => v + (want[k] - v) * (calm ? 1 : .24)) : aimAt(calm ? 3 : 18);
+    const [l, t, r, b] = box;
+    hold.style.transform = `translate3d(${l.toFixed(1)}px,${t.toFixed(1)}px,0)`; hold.style.width = r - l + 'px'; hold.style.height = b - t + 'px';
+    hold.style.setProperty('--arm', long.toFixed(1) + 'px');
+    loop = requestAnimationFrame(frame);
+  };
+  const check = () => {
+    const at = inside && document.elementFromPoint(x, y), next = (at && at.closest(FRAMED)) || null;
+    if (next === target) return;
+    if (!target) box = null;
+    target = next; hold.classList.toggle('on', !!target);
+    /* Plain text links are framed around the word itself, not the empty space beside it. */
+    words = null; if (target && target.matches('#bar a:not(.home,.cta), .links a, .base a')) { words = document.createRange(); words.selectNodeContents(target); }
+    if (target) { hold.classList.toggle('lite', !!target.closest('footer,.slab.teal')); if (!loop) loop = requestAnimationFrame(frame); }
+  };
+  addEventListener('pointermove', e => {
+    inside = e.pointerType === 'mouse'; x = e.clientX; y = e.clientY;
+    const home = view.open ? view : document.body; if (hold.parentNode !== home) home.append(hold);
+    check();
+  }, { passive: true });
+  addEventListener('scroll', () => inside && check(), { passive: true });
+  addEventListener('pointerdown', () => { down = true; });
+  ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => { down = false; }));
+  document.documentElement.addEventListener('pointerleave', () => { inside = false; check(); });
+  view.addEventListener('close', () => { document.body.append(hold); check(); });
+}
+
+/* 8. The scroll bar. The mouse wheel, keyboard and touch still scroll the page as usual. */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  const root = document.documentElement, pill = document.createElement('div'); pill.id = 'pill'; pill.setAttribute('aria-hidden', 'true'); document.body.append(pill); root.classList.add('pill');
+  const M = 8; let tall = 0, room = 0, far = 0, from = null;
+  const place = () => {
+    far = root.scrollHeight - innerHeight; pill.hidden = far < 2; if (far < 2) return;
+    tall = Math.max(96, innerHeight * innerHeight / root.scrollHeight); room = innerHeight - tall - M * 2;
+    pill.style.height = tall + 'px'; pill.style.transform = `translateY(${(M + clamp(scrollY / far) * room).toFixed(1)}px)`;
+  };
+  pill.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); from = [e.clientY, scrollY]; pill.setPointerCapture(e.pointerId); pill.classList.add('held'); });
+  pill.addEventListener('pointermove', e => { if (from) scrollTo({ top: from[1] + (e.clientY - from[0]) / room * far, behavior: 'instant' }); });
+  pill.addEventListener('lostpointercapture', () => { from = null; pill.classList.remove('held'); });
+  addEventListener('scroll', place, { passive: true }); addEventListener('resize', place); new ResizeObserver(place).observe(document.body); place();
+}
 }
