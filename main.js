@@ -129,8 +129,8 @@ if (matchMedia('(any-hover:hover)').matches) {
   /* The exact bracket from the logo, used twice */
   const arm = '<svg viewBox="10 8 102 104"><path d="M20 8H102A10 10 0 0 1 112 18V26A10 10 0 0 1 102 36H38V102A10 10 0 0 1 28 112H20A10 10 0 0 1 10 102V18A10 10 0 0 1 20 8Z"/></svg>';
   hold.innerHTML = arm + arm;
-  /* What gets the corners: menu words, text links, pictures, videos and the two Visit buttons. Other buttons have their own hover color. */
-  const FRAMED = '#bar a:not(.home,.cta), .links a, .base a, .small a, .side img, .films button, .slab .btn';
+  /* What gets the corners: menu words, text links, pictures, videos the two Visit buttons and Start a project. Other buttons have their own hover color. */
+  const FRAMED = '#bar a:not(.home,.cta), .links a, .base a, .small a, .side img, .films button, .slab .btn, .first .btn';
   let x = -99, y = -99, inside = false, down = false, target = null, words = null, box = null, loop = 0;
   const aimAt = pad => {
     const r = (words || target).getBoundingClientRect(), m = 6;
